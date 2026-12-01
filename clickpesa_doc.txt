@@ -1,0 +1,27 @@
+ClickPesa integration files:
+
+1. clickpesa_config.php
+   - Loads current config and ClickPesa helper.
+   - Provides helper functions for JSON responses and callback URL detection.
+
+2. generate_token.php
+   - Generates ClickPesa access token from environment or .env.
+   - Responds with JSON: {success, token, cached}
+
+3. generate_checkout_link.php
+   - Builds a redirectable checkout URL to payments/payment.php.
+   - Accepts item_id or transaction_id via query string.
+
+4. callback.php
+   - Alias to payments/clickpesa_callback.php.
+   - Keep webhook URL stable and easy to configure.
+
+Usage:
+- Set environment values in .env or server env:
+  CLICKPESA_API_KEY, CLICKPESA_CLIENT_ID, CLICKPESA_CALLBACK_URL, CLICKPESA_WEBHOOK_SECRET
+
+- Example checkout link:
+  https://yourhost/online auction system/generate_checkout_link.php?item_id=123
+
+- Example token endpoint:
+  https://yourhost/online auction system/generate_token.php
